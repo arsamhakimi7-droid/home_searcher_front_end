@@ -1,8 +1,10 @@
 import { imgStar, imgStar1 } from './assets'
 import { opsz } from './ui'
+import { useI18n } from './i18n'
 import type { Agent } from './types'
 
 export default function AgentCard({ agent, onContact }: { agent: Agent; onContact: (a: Agent) => void }) {
+  const { t } = useI18n()
   return (
     <div className="bg-white border border-[#e3e7eb] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-center min-w-px p-[24px] relative rounded-[12px] self-stretch" data-name="agent-card">
       <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 size-[80px]">
@@ -20,7 +22,7 @@ export default function AgentCard({ agent, onContact }: { agent: Agent; onContac
         <p className="font-['DM_Sans:Regular'] font-normal overflow-hidden relative shrink-0 text-[#6a7074] text-[13px] text-ellipsis w-full" style={opsz}>{agent.brokerage}</p>
       </div>
       <div className="content-stretch flex flex-col gap-[6px] items-center relative shrink-0 w-full">
-        <div className="content-stretch flex gap-[2px] items-center relative shrink-0" aria-label={`Rated ${agent.rating.toFixed(1)} out of 5`}>
+        <div className="content-stretch flex gap-[2px] items-center relative shrink-0" aria-label={`${t('Rated')} ${agent.rating.toFixed(1)} ${t('out of 5')}`}>
           {Array.from({ length: Math.round(agent.rating) }).map((_, i) => (
             <div key={i} className="content-stretch flex flex-col items-center justify-center overflow-clip relative shrink-0 size-[14px]">
               <div className="relative shrink-0 size-[14px]"><img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStar1} /></div>
@@ -28,10 +30,10 @@ export default function AgentCard({ agent, onContact }: { agent: Agent; onContac
           ))}
           <p className="[word-break:break-word] font-['DM_Sans:Bold'] font-bold leading-[normal] relative shrink-0 text-[#1e2022] text-[13px] whitespace-nowrap" style={opsz}>{agent.rating.toFixed(1)}</p>
         </div>
-        <p className="[word-break:break-word] font-['DM_Sans:Regular'] font-normal leading-[normal] relative shrink-0 text-[#6a7074] text-[13px] whitespace-nowrap" style={opsz}>{agent.recent_sales} recent sales</p>
+        <p className="[word-break:break-word] font-['DM_Sans:Regular'] font-normal leading-[normal] relative shrink-0 text-[#6a7074] text-[13px] whitespace-nowrap" style={opsz}>{agent.recent_sales} {t('recent sales')}</p>
       </div>
       <button onClick={() => onContact(agent)} className="bg-white border border-[#d92228] border-solid content-stretch flex h-[40px] items-center justify-center relative rounded-[8px] shrink-0 w-full cursor-pointer hover:bg-[#fdecea]">
-        <span className="[word-break:break-word] font-['DM_Sans:Bold'] font-bold leading-[normal] relative shrink-0 text-[#d92228] text-[13px] whitespace-nowrap" style={opsz}>Contact Agent</span>
+        <span className="[word-break:break-word] font-['DM_Sans:Bold'] font-bold leading-[normal] relative shrink-0 text-[#d92228] text-[13px] whitespace-nowrap" style={opsz}>{t('Contact Agent')}</span>
       </button>
     </div>
   )

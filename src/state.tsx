@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, AUTH_EXPIRED_EVENT, tokenStore } from './api'
+import { useI18n } from './i18n'
 import type { User } from './types'
 
 /* ---------- Toasts ---------- */
@@ -7,13 +8,14 @@ const ToastCtx = createContext<(msg: string, kind?: 'ok' | 'error') => void>(() 
 export const useToast = () => useContext(ToastCtx)
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { t } = useI18n()
   const [toast, setToast] = useState<{ msg: string; kind: 'ok' | 'error' } | null>(null)
   const timer = useRef<number>(undefined)
   const show = useCallback((msg: string, kind: 'ok' | 'error' = 'ok') => {
-    setToast({ msg, kind })
+    setToast({ msg: t(msg), kind })
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setToast(null), 3500)
-  }, [])
+  }, [t])
   return (
     <ToastCtx.Provider value={show}>
       {children}

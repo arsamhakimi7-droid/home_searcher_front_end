@@ -1,9 +1,18 @@
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useI18n } from './i18n'
 
 export const opsz = { fontVariationSettings: '"opsz" 14' } as const
 export const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 
+export function useMoney() {
+  const { language } = useI18n()
+  return (amount: number) => language === 'fa'
+    ? `${Math.round(amount).toLocaleString('fa-IR')} تومان`
+    : money(amount)
+}
+
 export function Modal({ title, onClose, children, width = 480 }: { title: string; onClose: () => void; children: ReactNode; width?: number }) {
+  const { t } = useI18n()
   const ref = useRef<HTMLDivElement>(null)
   const titleId = useId()
   useEffect(() => {
@@ -20,7 +29,7 @@ export function Modal({ title, onClose, children, width = 480 }: { title: string
         className="max-h-[92vh] w-full overflow-y-auto rounded-[16px] bg-white p-8 shadow-2xl" style={{ maxWidth: width }}>
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 id={titleId} className="font-['Outfit:ExtraBold'] text-[24px] font-extrabold text-[#1e2022]">{title}</h2>
-          <button aria-label="Close" onClick={onClose} className="-mr-2 -mt-1 cursor-pointer rounded-full px-3 py-1 text-[22px] leading-none text-[#6a7074] hover:bg-[#f4f6f8]">×</button>
+          <button aria-label={t('Close')} onClick={onClose} className="-mr-2 -mt-1 cursor-pointer rounded-full px-3 py-1 text-[22px] leading-none text-[#6a7074] hover:bg-[#f4f6f8]">×</button>
         </div>
         {children}
       </div>
@@ -41,10 +50,11 @@ export function Field({ label, error, ...rest }: InputHTMLAttributes<HTMLInputEl
 }
 
 export function PrimaryButton({ busy, children, className = '', ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { busy?: boolean }) {
+  const { t } = useI18n()
   return (
     <button {...rest} disabled={busy || rest.disabled}
       className={`h-[46px] w-full cursor-pointer rounded-[8px] bg-[#d92228] font-['DM_Sans:Bold'] text-[14px] font-bold text-white hover:bg-[#bf1d23] disabled:cursor-not-allowed disabled:opacity-60 ${className}`} style={opsz}>
-      {busy ? 'Please wait…' : children}
+      {busy ? t('Please wait…') : children}
     </button>
   )
 }

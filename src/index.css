@@ -52,6 +52,20 @@
   }
 }
 
+html[lang='fa'] body,
+html[lang='fa'] body * {
+  font-family: Tahoma, Arial, sans-serif !important;
+}
+
+html[lang='fa'] .text-left {
+  text-align: right;
+}
+
+html[lang='fa'] input,
+html[lang='fa'] textarea {
+  text-align: right;
+}
+
 [data-name='search-action-button'],
 [data-name='advertise-cta'],
 [data-name='contact-btn'],

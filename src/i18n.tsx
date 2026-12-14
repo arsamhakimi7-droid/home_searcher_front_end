@@ -1,0 +1,218 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+
+export type Language = 'en' | 'fa'
+
+const translations: Record<string, string> = {
+  'Buy': 'خرید',
+  'Sell': 'فروش',
+  'Rent': 'اجاره',
+  'Mortgage': 'وام مسکن',
+  'Find Realtors': 'مشاوران املاک',
+  'Company': 'شرکت',
+  'Saved': 'ذخیره‌شده‌ها',
+  'Sign out': 'خروج',
+  'Sign In / Join': 'ورود / ثبت‌نام',
+  'Advertise': 'تبلیغات',
+  'English': 'انگلیسی',
+  'فارسی': 'فارسی',
+  'Switch language to Persian': 'تغییر زبان به فارسی',
+  'Switch language to English': 'تغییر زبان به انگلیسی',
+  'Close': 'بستن',
+  'Signed out': 'از حساب خارج شدید',
+  'Saved to your favorites': 'به موارد دلخواه شما اضافه شد',
+  'Removed from saved homes': 'از خانه‌های ذخیره‌شده حذف شد',
+  'Advertising inquiries are coming soon.': 'بخش درخواست‌های تبلیغات به‌زودی فعال می‌شود.',
+  'Welcome back': 'خوش آمدید',
+  'Account created. Welcome to HomeFind!': 'حساب شما ساخته شد. به HomeFind خوش آمدید!',
+  'Homes for sale': 'خانه‌های فروشی',
+  'Rentals': 'اجاره‌ای',
+  'Recently sold homes': 'خانه‌های فروخته‌شده اخیر',
+  'All homes for sale': 'همه خانه‌های فروشی',
+  'Your saved homes': 'خانه‌های ذخیره‌شده شما',
+  'Your Trusted Portal': 'درگاه مطمئن شما',
+  "The Home You'll Love Is Here": 'خانه‌ای که دوستش دارید همین‌جاست',
+  'Search by address, city, ZIP or neighborhood': 'جستجو بر اساس نشانی، شهر، کد پستی یا محله',
+  'Address, City, Zip, or Neighborhood...': 'نشانی، شهر، کد پستی یا محله...',
+  'Search': 'جستجو',
+  'Sold': 'فروخته‌شده',
+  'Any Price': 'هر قیمتی',
+  'Under $500k': 'کمتر از ۵۰۰ هزار تومان',
+  '$500k – $750k': '۵۰۰ تا ۷۵۰ هزار تومان',
+  '$750k – $1M': '۷۵۰ هزار تا ۱ میلیون تومان',
+  '$1M+': 'بیش از ۱ میلیون تومان',
+  'Under $2,500': 'کمتر از ۲٬۵۰۰ تومان',
+  '$2,500 – $3,500': '۲٬۵۰۰ تا ۳٬۵۰۰ تومان',
+  '$3,500+': 'بیش از ۳٬۵۰۰ تومان',
+  'Bedrooms': 'اتاق خواب',
+  'Bathrooms': 'حمام',
+  'Any': 'فرقی نمی‌کند',
+  'Home Type': 'نوع ملک',
+  'House': 'خانه',
+  'Condo': 'آپارتمان',
+  'Townhouse': 'خانه شهری',
+  'Multi-family': 'چندخانواری',
+  'More Filters': 'فیلترهای بیشتر',
+  'Sort by': 'مرتب‌سازی بر اساس',
+  'Newest': 'جدیدترین',
+  'Price: low to high': 'قیمت: از کم به زیاد',
+  'Price: high to low': 'قیمت: از زیاد به کم',
+  'Largest': 'بزرگ‌ترین',
+  'Reset all filters': 'پاک کردن همه فیلترها',
+  'Results': 'نتایج',
+  'Clear ✕': 'پاک کردن ✕',
+  'You haven’t saved any homes yet. Tap the heart on a listing to save it.': 'هنوز خانه‌ای ذخیره نکرده‌اید. برای ذخیره، روی قلب آگهی بزنید.',
+  'No homes match your search. Try widening your filters or searching a different area.': 'خانه‌ای با جستجوی شما پیدا نشد. فیلترها را تغییر دهید یا منطقه دیگری را جستجو کنید.',
+  'home': 'خانه',
+  'homes': 'خانه',
+  'found': 'پیدا شد',
+  'Loading…': 'در حال بارگذاری…',
+  'Load more': 'نمایش بیشتر',
+  'Retry': 'تلاش دوباره',
+  'Hot Deals': 'پیشنهادهای ویژه',
+  'Trending Homes in Your Area': 'خانه‌های پرطرفدار منطقه شما',
+  'View All Properties': 'نمایش همه املاک',
+  'Discovery': 'کشف کنید',
+  'Explore Homes': 'کاوش در خانه‌ها',
+  'Expert Help': 'راهنمایی تخصصی',
+  'Find a Local Realtor': 'مشاور املاک محلی پیدا کنید',
+  'Local Guides': 'راهنمای محله‌ها',
+  'Get to Know Your Neighborhood': 'با محله خود آشنا شوید',
+  'No neighborhood guide for “{hoodQuery}” yet.': 'هنوز راهنمایی برای محله «{hoodQuery}» وجود ندارد.',
+  'Median Home Price': 'میانگین قیمت خانه',
+  'Schools Rating': 'امتیاز مدارس',
+  'Walkability Score': 'امتیاز پیاده‌روی',
+  'Crime Index': 'شاخص جرم و جنایت',
+  'Financial Tools': 'ابزارهای مالی',
+  'See What You Can Afford': 'ببینید توان خرید چه چیزی را دارید',
+  'Analyze your monthly payments, interest rates, and loan terms with our smart mortgage tools. Lock in pre-approval to boost your purchasing power.': 'با ابزارهای هوشمند وام مسکن، اقساط ماهانه، نرخ بهره و شرایط وام را بررسی کنید. با دریافت پیش‌تأییدیه، قدرت خرید خود را افزایش دهید.',
+  'Get Pre-Approved': 'دریافت پیش‌تأییدیه',
+  'Calculate Rates': 'محاسبه نرخ‌ها',
+  'Tailored For You': 'ویژه شما',
+  'Homes You Might Like': 'خانه‌هایی که شاید بپسندید',
+  'Recommended for you': 'پیشنهاد ویژه شما',
+  'Mobile App': 'اپلیکیشن موبایل',
+  'Search on the Go': 'همراه خود جستجو کنید',
+  'Stay ahead of the real estate market. Get instant push alerts when new homes match your searches, and save your favorites directly from your phone.': 'از بازار املاک باخبر بمانید. هنگام ثبت خانه‌های مطابق جستجویتان اعلان فوری دریافت کنید و موارد دلخواه را با تلفن همراه ذخیره کنید.',
+  'Mortgage tools': 'ابزارهای وام مسکن',
+  'Payment calculator': 'محاسبه‌گر اقساط',
+  'Get pre-approved': 'دریافت پیش‌تأییدیه',
+  'Please wait…': 'لطفاً صبر کنید…',
+  'Sign in': 'ورود',
+  'Create your account': 'ایجاد حساب کاربری',
+  'Full name': 'نام و نام خانوادگی',
+  'Email': 'ایمیل',
+  'Password': 'رمز عبور',
+  'At least 8 characters.': 'حداقل ۸ نویسه.',
+  'Join HomeFind': 'عضویت در HomeFind',
+  'New to HomeFind?': 'تازه به HomeFind پیوسته‌اید؟',
+  'Already have an account?': 'از قبل حساب کاربری دارید؟',
+  'Create an account': 'ایجاد حساب کاربری',
+  'Your name': 'نام شما',
+  'Phone (optional)': 'تلفن (اختیاری)',
+  'Annual income ($)': 'درآمد سالانه (تومان)',
+  'Monthly debts ($)': 'بدهی ماهانه (تومان)',
+  'Down payment ($)': 'پیش‌پرداخت (تومان)',
+  'Please enter valid numbers in every field.': 'لطفاً در همه بخش‌ها عدد معتبر وارد کنید.',
+  'Message': 'پیام',
+  'Send message': 'ارسال پیام',
+  'Loading property…': 'در حال بارگذاری ملک…',
+  'Estimated payment:': 'قسط تخمینی:',
+  'Estimated payment: {amount}/mo (20% down, 30-yr fixed, principal & interest)': 'قسط تخمینی: {amount} در ماه (۲۰٪ پیش‌پرداخت، وام ثابت ۳۰ ساله، اصل و بهره)',
+  '/mo': ' در ماه',
+  'Price reduced by {amount} from {original}': 'کاهش قیمت به میزان {amount} از {original}',
+  'Reduced': 'کاهش قیمت',
+  'Listed by': 'آگهی‌دهنده:',
+  'Contact Agent': 'تماس با مشاور',
+  'Contact': 'تماس با',
+  'Save home': 'ذخیره خانه',
+  'Remove from saved homes': 'حذف از خانه‌های ذخیره‌شده',
+  'Saved home': 'خانه ذخیره‌شده',
+  'Rated': 'امتیاز',
+  'out of 5': 'از ۵',
+  'recent sales': 'فروش اخیر',
+  'Search Homes': 'جستجوی خانه‌ها',
+  'Local Guide': 'راهنمای محلی',
+  'Mortgage Rates': 'نرخ وام مسکن',
+  'Find Agents': 'پیدا کردن مشاوران',
+  'Contact Us': 'تماس با ما',
+  'Providing modern home solutions, trusted neighborhood advice, and absolute transaction security.': 'راهکارهای مدرن مسکن، راهنمایی معتبر محله و امنیت کامل معاملات.',
+  'HomeFind supports Equal Housing Opportunity. Real estate agent ratings and performance calculations are compiled from public property transfer registry information.': 'HomeFind از فرصت برابر در مسکن حمایت می‌کند. امتیازها و عملکرد مشاوران املاک بر اساس اطلاعات عمومی ثبت انتقال ملک تهیه شده‌اند.',
+  '© 2026 HomeFind, LLC. All rights reserved.': '© ۲۰۲۶ HomeFind, LLC. تمامی حقوق محفوظ است.',
+  'Terms of Use  •  Privacy Policy  •  Sitemap': 'شرایط استفاده  •  حریم خصوصی  •  نقشه سایت',
+  'bed': 'اتاق خواب',
+  'bath': 'حمام',
+  'sqft': 'فوت مربع',
+  'View Details': 'مشاهده جزئیات',
+  'View original listing': 'مشاهده آگهی اصلی',
+  'Estimated monthly payment': 'قسط ماهانه تخمینی',
+  'Today’s sample rates': 'نرخ‌های نمونه امروز',
+  "Today's sample rates": 'نرخ‌های نمونه امروز',
+  'Calculate': 'محاسبه',
+  'Home price ($)': 'قیمت خانه (تومان)',
+  'Down payment (%)': 'پیش‌پرداخت (%)',
+  'Interest rate (%)': 'نرخ بهره (%)',
+  'Term (years)': 'مدت (سال)',
+  'Principal & interest': 'اصل و بهره',
+  'Property tax (est.)': 'مالیات ملک (تخمینی)',
+  'Home insurance (est.)': 'بیمه خانه (تخمینی)',
+  'Loan amount': 'مبلغ وام',
+  'Total interest over term': 'مجموع بهره در طول دوره',
+  'You could afford up to': 'حداکثر توان خرید شما',
+  'Estimated rate': 'نرخ بهره تخمینی',
+  'Monthly housing budget': 'بودجه ماهانه مسکن',
+  'Debt-to-income': 'نسبت بدهی به درآمد',
+  "This is an estimate, not a lender's pre-approval. A loan partner will follow up to complete the official process.": 'این فقط یک برآورد است و پیش‌تأییدیه وام‌دهنده نیست. همکار وام‌دهنده برای تکمیل فرایند رسمی با شما تماس خواهد گرفت.',
+  'Done': 'انجام شد',
+  'Credit score': 'امتیاز اعتباری',
+  'Excellent (740+)': 'عالی (۷۴۰+)',
+  'Good (700–739)': 'خوب (۷۰۰–۷۳۹)',
+  'Fair (640–699)': 'متوسط (۶۴۰–۶۹۹)',
+  'Below 640': 'کمتر از ۶۴۰',
+  'See what I can afford': 'برآورد توان خرید من',
+  'Get the HomeFind app': 'دریافت اپلیکیشن HomeFind',
+  'Notify me': 'به من اطلاع دهید',
+  'Cannot reach server': 'اتصال به سرور برقرار نشد',
+  'Retry connection': 'تلاش دوباره برای اتصال',
+  'Connecting to the HomeFind server…': 'در حال اتصال به سرور HomeFind…',
+  'Please enter your income, monthly debts and down payment as numbers.': 'لطفاً درآمد، بدهی ماهانه و پیش‌پرداخت را به صورت عدد وارد کنید.',
+  'Our {store} app is on the way. Leave your email and we\'ll notify you at launch, and send new-listing alerts in the meantime.': 'اپلیکیشن {store} ما به‌زودی منتشر می‌شود. ایمیل خود را وارد کنید تا هنگام انتشار و در این فاصله با آگهی‌های جدید به شما اطلاع دهیم.',
+}
+
+interface I18nState {
+  language: Language
+  setLanguage: (language: Language) => void
+  t: (text: string) => string
+}
+
+const I18nContext = createContext<I18nState | null>(null)
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState<Language>(() => localStorage.getItem('homefind-language') === 'fa' ? 'fa' : 'en')
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
+    localStorage.setItem('homefind-language', language)
+  }, [language])
+
+  const value = useMemo<I18nState>(() => ({
+    language,
+    setLanguage,
+    t: (text: string) => {
+      if (language !== 'fa') return text
+      const exact = translations[text]
+      if (exact) return exact
+      const saleQuery = text.match(/^Homes for sale matching “(.+)”$/)
+      if (saleQuery) return `خانه‌های فروشی مطابق «${saleQuery[1]}»`
+      return text
+    },
+  }), [language])
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+}
+
+export function useI18n() {
+  const context = useContext(I18nContext)
+  if (!context) throw new Error('useI18n outside I18nProvider')
+  return context
+}
