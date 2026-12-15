@@ -341,10 +341,14 @@ function Page() {
             )}</Pill>
             <Pill label={types.length ? `${types.length} type${types.length > 1 ? 's' : ''}` : 'Home Type'} active={types.length > 0}>{() =>
               HOME_TYPES.map(([k, label]) => <Option key={k} on={types.includes(k)} onClick={() => setTypes(t => t.includes(k) ? t.filter(x => x !== k) : [...t, k])}>{types.includes(k) ? '✓ ' : ''}{t(label)}</Option>)}</Pill>
-            <Pill label="More Filters" active={sort !== 'newest'}>{close => (
+            <Pill label="Sort by" active={sort !== 'newest'}>{close => (
               <div>
                 <p className="px-3 pb-1 text-[11px] font-bold uppercase text-[#6a7074]">{t('Sort by')}</p>
-                {SORTS.map(([k, label]) => <Option key={k} on={sort === k} onClick={() => setSort(k)}>{t(label)}</Option>)}
+                {SORTS.map(([k, label]) => <Option key={k} on={sort === k} onClick={() => {
+                  setSort(k)
+                  if (results && !results.saved) void runSearch({ ...lastFilters.current, sort: k }, results.title)
+                  close()
+                }}>{t(label)}</Option>)}
                 <button onClick={() => { resetFilters(); close() }} className="mt-2 w-full cursor-pointer px-3 py-2 text-left text-[13px] font-bold text-[#d92228]">{t('Reset all filters')}</button>
               </div>
             )}</Pill>
